@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/department")
@@ -19,12 +19,19 @@ public class DeptController {
 
 
     @GetMapping
-
     public ResponseEntity<List<DepartmentEntity>> getAllDept() {
         List<DepartmentEntity> ll = deptService.getAllDept();
         return ResponseEntity.ok(ll);
 
     }
+
+    @GetMapping("/id/{deptId}")
+    public ResponseEntity<DepartmentEntity> getDetailsById(@PathVariable int deptId){
+       DepartmentEntity deptDetails = deptService.getDepartmentDetailsById(deptId).
+                 orElseThrow(() -> new IllegalArgumentException("Department not found with ID: " + deptId));
+        return ResponseEntity.ok(deptDetails);
+     }
+
 
     @PostMapping
     public ResponseEntity<DepartmentEntity> createDepartment(@RequestBody DepartmentEntity dept) {

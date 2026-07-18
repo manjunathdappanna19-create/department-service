@@ -11,7 +11,8 @@ import java.util.List;
 @Repository
 public interface DeptRepo extends JpaRepository<DepartmentEntity, Integer> {
   List<DepartmentEntity> getDepartmentDetailsByDeptName(String deptName);
-  List<DepartmentEntity> getDepartmentDetailsByDeptID(int deptId);
+ // List<DepartmentEntity> getDepartmentDetailsByDeptID(int deptId);
+
 
 
     // List<Department> findDepartmentById(int deptId);

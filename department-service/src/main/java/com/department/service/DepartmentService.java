@@ -5,6 +5,7 @@ import com.department.repository.DeptRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DepartmentService {
@@ -12,7 +13,9 @@ public class DepartmentService {
     @Autowired
     DeptRepo deptRepo;
 
-
+    public Optional<DepartmentEntity> getDepartmentDetailsById(int deptId){
+        return deptRepo.findById(deptId);
+    }
 
 
     public List<DepartmentEntity> getDepartmentDetailsByDeptName(String deptName) {
